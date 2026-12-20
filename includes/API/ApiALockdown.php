@@ -43,7 +43,7 @@ class ApiALockdown extends ApiBase {
 		$user = $this->getUser();
 
 		$instance = MediaWikiServices::getInstance();
-		$locker = new Main( $instance->getDBLoadBalancer(), $instance->getMainWANObjectCache(), $titleObj, $user );
+		$locker = new Main( $instance->getDBLoadBalancer(), $instance->getWANObjectCache(), $titleObj, $user );
 		$level = $params['level'] === 'none' ? '' : $params['level'];
 		$status = $locker->doUpdateRestrictions( $level, $params['reason'] );
 		if ( !$status->isOK() ) {

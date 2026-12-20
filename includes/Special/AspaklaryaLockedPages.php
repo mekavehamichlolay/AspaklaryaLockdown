@@ -60,12 +60,16 @@ class AspaklaryaLockedPages extends SpecialPage {
 	private $rowCommentFormatter;
 
 	public function __construct() {
-		parent::__construct( 'Aspaklaryalockedpage', 'aspaklarya-lockdown-list' );
+		parent::__construct( 'Aspaklaryalockedpage' );
 		$instance = MediaWikiServices::getInstance();
 		$this->linkBatchFactory = $instance->getLinkBatchFactory();
 		$this->loadBalancer = $instance->getDBLoadBalancer();
 		$this->commentStore = $instance->getCommentStore();
 		$this->rowCommentFormatter = $instance->getRowCommentFormatter();
+	}
+
+	public function getRestriction(): string {
+		return 'aspaklarya-lockdown-list';
 	}
 
 	public function execute( $par ) {
@@ -146,7 +150,6 @@ class AspaklaryaLockedPages extends SpecialPage {
 
 	/**
 	 * Creates the input label of the restriction level
-	 * @param string $pr_level Protection level
 	 * @return array
 	 */
 	protected function getLevelMenu() {

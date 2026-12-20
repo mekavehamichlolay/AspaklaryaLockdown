@@ -100,7 +100,7 @@
 			"class": "MediaWiki\\Extension\\AspaklaryaLockDown\\Hooks\\ApiHooks",
 			"services": [
 				"DBLoadBalancer",
-				"MainWANObjectCache"
+				"WANObjectCache"
 			]
 		},
 		"revision": {

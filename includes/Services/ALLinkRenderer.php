@@ -5,11 +5,11 @@ namespace MediaWiki\Extension\AspaklaryaLockDown\Services;
 use Wikimedia\HtmlArmor\HtmlArmor;
 use MediaWiki\Extension\AspaklaryaLockDown\Main;
 use MediaWiki\Linker\LinkRenderer;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Page\PageReference;
 use MediaWiki\Title\Title;
 use Wikimedia\Assert\Assert;
+use Wikimedia\Parsoid\Core\LinkTarget;
 
 class ALLinkRenderer extends LinkRenderer {
 
@@ -17,7 +17,7 @@ class ALLinkRenderer extends LinkRenderer {
 	 * @inheritDoc
 	 */
 	public function makeBrokenLink(
-		$target, $text = null, array $extraAttribs = [], array $query = []
+		LinkTarget|PageReference $target, $text = null, array $extraAttribs = [], array $query = []
 	) {
 		Assert::parameterType( [ LinkTarget::class, PageReference::class ], $target, '$target' );
 		$ns = $target->getNamespace();

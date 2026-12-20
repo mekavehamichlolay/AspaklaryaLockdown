@@ -25,7 +25,7 @@ class ServicesHook implements MediaWikiServicesHook {
 				$services->getBlobStoreFactory(),
 				$services->getNameTableStoreFactory(),
 				$services->getSlotRoleRegistry(),
-				$services->getMainWANObjectCache(),
+				$services->getWANObjectCache(),
 				$services->getLocalServerObjectCache(),
 				$services->getCommentStore(),
 				$services->getActorStoreFactory(),

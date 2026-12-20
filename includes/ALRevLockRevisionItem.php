@@ -140,7 +140,7 @@ class ALRevLockRevisionItem extends RevDelItem {
 		return $dbw->affectedRows() > 0;
 	}
 
-	public function getBits() {
+	public function getBits(): int {
 		return $this->getRevisionRecord()->getVisibility();
 	}
 

@@ -62,10 +62,14 @@ class AspaklaryaLockedTitles extends SpecialPage {
 		ILoadBalancer $loadBalancer,
 		TitleFormatter $titleFormatter
 	) {
-		parent::__construct( 'Lockedtitles', 'aspaklarya-lockdown-list' );
+		parent::__construct( 'Lockedtitles' );
 		$this->linkBatchFactory = $linkBatchFactory;
 		$this->loadBalancer = $loadBalancer;
 		$this->titleFormatter = $titleFormatter;
+	}
+
+	public function getRestriction(): string {
+		return 'aspaklarya-lockdown-list';
 	}
 
 	public function execute( $par ) {

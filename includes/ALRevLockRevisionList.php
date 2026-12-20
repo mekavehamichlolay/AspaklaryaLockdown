@@ -432,7 +432,7 @@ class ALRevLockRevisionList extends RevDelList {
 	}
 
 	private function invalidateCache( array $ids ) {
-		$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
+		$cache = MediaWikiServices::getInstance()->getWANObjectCache();
 		foreach ( $ids as $id ) {
 			$cache->delete( $cache->makeKey( 'aspaklarya-lockdown', 'revision', $id ) );
 		}

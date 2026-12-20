@@ -135,10 +135,10 @@ class AspaklaryaLockedPagesPager extends TablePager {
 	 * @param string $field
 	 * @param string|null $value
 	 * @return string HTML
-	 * @throws MWException
+	 * @throws \MWException
 	 */
 	public function formatValue( $field, $value ) {
-		/** @var stdClass $row */
+		/** @var \stdClass $row */
 		$row = $this->mCurrentRow;
 		$linkRenderer = $this->getLinkRenderer();
 

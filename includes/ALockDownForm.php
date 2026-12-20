@@ -101,7 +101,7 @@ class ALockDownForm {
 		$this->mReason = $this->mRequest->getText( 'aLockdown-reason' );
 		$this->mReasonSelection = $this->mRequest->getText( 'aLockdownReasonSelection' );
 		$loadBalancer = $services->getDBLoadBalancer();
-		$mainObjectCache = $services->getMainWANObjectCache();
+		$mainObjectCache = $services->getWANObjectCache();
 		$this->main = new Main( $loadBalancer, $mainObjectCache, $this->mTitle, $this->mPerformer->getUser() );
 		$this->mCurrent = $this->main->getLevel();
 	}

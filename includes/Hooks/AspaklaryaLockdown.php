@@ -51,7 +51,7 @@ class AspaklaryaLockdown implements
 	public function __construct() {
 		$service = MediaWikiServices::getInstance();
 		$this->loadBalancer = $service->getDBLoadBalancer();
-		$this->cache = $service->getMainWANObjectCache();
+		$this->cache = $service->getWANObjectCache();
 	}
 
 	/**

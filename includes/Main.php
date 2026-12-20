@@ -81,7 +81,6 @@ class Main {
 	 *
 	 * @param string $limit edit-semi|edit-full|edit|read|create|""
 	 * @param string $reason
-	 * @param UserIdentity $user
 	 * @return Status Status object; if action is taken, $status->value is the log_id of the
 	 *   protection log entry.
 	 */
@@ -312,7 +311,7 @@ class Main {
 
 	public static function getLevelFromCache( Title $title, ?WANObjectCache $cache, ?LoadBalancer $loadBalancer ): string {
 		if ( !$cache ) {
-			$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
+			$cache = MediaWikiServices::getInstance()->getWANObjectCache();
 		}
 		if ( !$loadBalancer ) {
 			$loadBalancer = MediaWikiServices::getInstance()->getDBLoadBalancer();
@@ -529,7 +528,6 @@ class Main {
 
 	/**
 	 * get group links for messages
-	 * @param string $right
 	 * @return array
 	 */
 	private function getLinks( string $action, ?IContextSource $context = null ) {

@@ -32,7 +32,7 @@ class ALDBData {
 	 * @return bool
 	 */
 	public static function isRevisionLocked( int $revId ) {
-		$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
+		$cache = MediaWikiServices::getInstance()->getWANObjectCache();
 		$locked = $cache->getWithSetCallback(
 			$cache->makeKey( "aspaklarya-lockdown", "revision", $revId ),
 			$cache::TTL_MONTH,

@@ -110,7 +110,7 @@ class RevisionHooks implements
 	 */
 	public function onArticleRevisionVisibilitySet( $title, $ids, $visibilityChangeMap ) {
 		$dbw = MediaWikiServices::getInstance()->getDBLoadBalancer()->getConnection( DB_PRIMARY );
-		$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
+		$cache = MediaWikiServices::getInstance()->getWANObjectCache();
 		foreach ( $visibilityChangeMap as $id => $visibility ) {
 			if ( $visibility['newBits'] & RevisionRecord::DELETED_TEXT ) {
 				$dbw->delete( ALDBData::getRevisionsTableName(), [ 'alr_rev_id' => $id ], __METHOD__ );
